@@ -1,0 +1,60 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react/prop-types */
+import PropTypes from 'prop-types';
+// @mui
+import { styled } from '@mui/material/styles';
+import { Card, Typography } from '@mui/material';
+// utils
+// import { fShortenNumber } from '../../../../utils/formatNumber';
+// components
+import Iconify from '../../../../components/Iconify';
+
+// ----------------------------------------------------------------------
+
+const RootStyle = styled(Card)(({ theme }) => ({
+  boxShadow: 'none',
+  textAlign: 'center',
+  padding: theme.spacing(5, 0),
+}));
+
+const IconWrapperStyle = styled('div')(({ theme }) => ({
+  margin: 'auto',
+  display: 'flex',
+  borderRadius: '50%',
+  alignItems: 'center',
+  width: theme.spacing(8),
+  height: theme.spacing(8),
+  justifyContent: 'center',
+  marginBottom: theme.spacing(3),
+}));
+
+AnalyticsWidgetSummary.propTypes = {
+  color: PropTypes.oneOf(['primary', 'secondary', 'info', 'success', 'warning', 'error']),
+  icon: PropTypes.string,
+  title: PropTypes.string,
+  // total: PropTypes.number,
+};
+
+export default function AnalyticsWidgetSummary({ title, total,icon, color = 'primary' }) {
+  return (
+    <RootStyle
+      sx={{
+        color: "white",
+        bgcolor: "rgba(30, 163, 254, .95)",
+      }}
+    >
+      <IconWrapperStyle
+        sx={{
+          color:'white',
+          backgroundImage: 'white',
+        }}
+      >
+        <Iconify icon={icon} width={24} height={24} />
+      </IconWrapperStyle>
+      <Typography variant="h5">{title}</Typography>
+      <Typography variant="subtitle2" sx={{ opacity: 0.72 }}>
+        {total}
+      </Typography>
+    </RootStyle>
+  );
+}
